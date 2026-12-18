@@ -281,11 +281,19 @@ window.finProf = function() {
           <a id="comBtn" href="#" target="_blank" class="btn btn-u hide">🌐 انضمام لمجتمع الرواية</a>
           <button type="button" id="filBtn" class="hide" onclick="reqFiller()">✨ إنشاء فصل فيلر</button>
         </div>
-        <div class="web-only-dl" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;padding:10px;background:var(--surface2);border-radius:10px;border:1px solid var(--border);align-items:center">
-          <span style="font-size:.85rem;font-weight:700;color:var(--accent)">📲 تحميل تطبيق الرواية (APK):</span>
-          <a href="https://www.mediafire.com/file/5sf61v2boe3dat8/app-release.apk/file" target="_blank" rel="noopener" class="btn btn-s">⬇️ تحميل من MediaFire</a>
-          <a href="https://drive.google.com/file/d/1i_C617AtJug6L9JXmXa_JKT4Ke3LdGsY/view?usp=drivesdk" target="_blank" rel="noopener" class="btn btn-p">⬇️ تحميل من Google Drive</a>
+        <div class="web-only-dl" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <a class="btn-p" href="https://www.mediafire.com/file/5sf61v2boe3dat8/app-release.apk/file" target="_blank" rel="noopener">⬇️ تحميل تطبيق الرواية (APK)</a>
+          <a class="btn btn-s" href="https://drive.google.com/file/d/18B6hatoQ_AlMpByCJ4ZzG0c9An1AAbXQ/view?usp=drivesdk" target="_blank" rel="noopener">⬇️ تحميل من Google Drive</a>
         </div>
+      </div>
+    </div>
+    <div class="card hide" id="resumeBox">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div>
+          <strong style="color:var(--accent)">كمّل من حيث وقفت</strong>
+          <div id="resumeTxt" style="font-size:.9rem;color:var(--muted);margin-top:4px"></div>
+        </div>
+        <button type="button" class="btn-p" onclick="resumeLast()">▶️ كمّل القراءة</button>
       </div>
     </div>
     <div class="card">
@@ -309,10 +317,8 @@ window.finProf = function() {
       </div>
     </div>
     <div class="card">
-      <h3>💬 التعليقات</h3>
-      <div id="cArea" style="padding:10px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--muted);font-size:.9rem">
-        🔒 كتابة تعليقات جديدة مغلقة حالياً، يمكنك تصفح تعليقات القراء والتفاعل معها بالأسفل.
-      </div>
+      <h3>💬 التعليقات <span id="cCount" style="font-size:.85rem;color:var(--muted)"></span></h3>
+      <div id="cArea" class="hide"><textarea id="cTxt" rows="3" placeholder="اكتب تعليقك..."></textarea><button type="button" class="btn-p" onclick="postC()">إرسال</button></div>
       <div id="cList" style="margin-top:15px"></div>
     </div>
   </div>
@@ -437,7 +443,7 @@ window.finProf = function() {
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import { getFirestore, collection, doc, setDoc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, query, orderBy, where, arrayUnion } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { getFirestore, collection, doc, setDoc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, query, orderBy, where, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyD6BYh0pTF3FuNPSvWuqEXgN7mzSgyLD1M",
@@ -454,7 +460,7 @@ const db = getFirestore(app);
 const OWNER = "bdallhmajdmn1@gmail.com";
 const SCRIPT = "https://script.google.com/macros/s/AKfycbwUEuqNuSwS6gWhuzPLZdydhCsN7slkTlm6CJiPhaWD0tf2J4SfWx62ysz6QEkxjoRT/exec";
 const APK_URL_PRIMARY = "https://www.mediafire.com/file/5sf61v2boe3dat8/app-release.apk/file";
-const APK_URL_BACKUP = "https://drive.google.com/file/d/1i_C617AtJug6L9JXmXa_JKT4Ke3LdGsY/view?usp=drivesdk";
+const APK_URL_BACKUP = "https://drive.google.com/file/d/18B6hatoQ_AlMpByCJ4ZzG0c9An1AAbXQ/view?usp=drivesdk";
 const isApp = /wv|Android.*Version\/[\d.]+/i.test(navigator.userAgent) || navigator.userAgent.includes("MinQaAlhawiyaApp") || navigator.userAgent.includes("WebIntoApp") || window.AndroidInterface !== undefined || window.matchMedia("(display-mode: standalone)").matches;
 
 function syncInstallUiForEnvironment() {
@@ -474,7 +480,8 @@ function canBanUsers() {
 }
 
 function canComment() {
-  return Boolean(user && !user.commentBanned);
+  // نسخة الموقع: القراءة والتفاعل فقط، والكتابة من التطبيق
+  return false;
 }
 
 function blockScreenshot() {
@@ -764,6 +771,8 @@ async function loadChaps() {
     `<div class="chap" onclick="openC('${c.id}')"><div><strong style="color:var(--accent)">${c.type === 'main' ? 'فصل ' + c.order : 'فيلر'}:</strong> ${c.title}</div><span style="font-size:.8rem;color:var(--muted)">${wc(c.content)} كلمة</span></div>`
   ).join("") || "لا توجد فصول";
 
+  renderResume();
+
   document.getElementById("sList").innerHTML = chaps.map(c =>
     `<div class="chap"><span>[${c.type === 'main' ? c.order : 'فيلر'}] ${c.title}</span><div><button type="button" onclick="edC('${c.id}')">✏️</button>${user && user.role !== 'mod' ? `<button type="button" class="btn-d" onclick="dlC('${c.id}')">🗑️</button>` : ''}</div></div>`
   ).join("");
@@ -776,7 +785,42 @@ window.ctab = t => {
   loadChaps();
 };
 
+function saveLast(c) {
+  try { localStorage.setItem("mq_last", JSON.stringify({ id: c.id, type: c.type, title: c.title, order: c.order })); } catch (_) {}
+}
+function saveScroll() {
+  try {
+    const f = chaps.filter(c => c.type === tab && c.approved !== false);
+    const c = f[cIdx];
+    if (c) localStorage.setItem("mq_scroll_" + c.id, String(window.scrollY || 0));
+  } catch (_) {}
+}
+function renderResume() {
+  const box = document.getElementById("resumeBox"), txt = document.getElementById("resumeTxt");
+  if (!box || !txt) return;
+  let last = null;
+  try { last = JSON.parse(localStorage.getItem("mq_last") || "null"); } catch (_) { last = null; }
+  if (!user || !last || !chaps.some(c => c.id === last.id)) { box.classList.add("hide"); return; }
+  txt.innerText = (last.type === "main" ? "فصل " + last.order + " - " : "فيلر - ") + (last.title || "");
+  box.classList.remove("hide");
+}
+window.resumeLast = () => {
+  let last = null;
+  try { last = JSON.parse(localStorage.getItem("mq_last") || "null"); } catch (_) { last = null; }
+  if (!last) return;
+  if (last.type && last.type !== tab) {
+    tab = last.type;
+    document.getElementById("tm").classList.toggle("active", tab === "main");
+    document.getElementById("tf").classList.toggle("active", tab === "filler");
+    loadChaps().then(() => openC(last.id));
+    return;
+  }
+  openC(last.id);
+};
+window.addEventListener("pagehide", saveScroll);
+
 window.openC = id => {
+  saveScroll();
   if (!user) { alert("🔒 للأعضاء فقط!"); modal("aModal", 1); return; }
   const f = chaps.filter(c => c.type === tab && c.approved !== false);
   cIdx = f.findIndex(c => c.id === id);
@@ -785,10 +829,16 @@ window.openC = id => {
   document.getElementById("rTitle").innerText = c.title;
   document.getElementById("rBody").innerText = c.content;
   document.getElementById("rWc").innerText = wc(c.content) + " كلمة";
-  const cAreaEl = document.getElementById("cArea");
-  if (cAreaEl) cAreaEl.classList.remove("hide");
+  if (user) {
+    document.getElementById("cArea").innerHTML = "<p style='color:var(--muted);margin:0'>تقدر تقرا التعليقات وتتفاعل معاها هنا. الكتابة من التطبيق.</p>";
+    document.getElementById("cArea").classList.remove("hide");
+  } else {
+    document.getElementById("cArea").classList.add("hide");
+  }
   view("reader");
-  window.scrollTo(0, 0);
+  saveLast(c);
+  const savedY = Number(localStorage.getItem("mq_scroll_" + c.id) || 0);
+  window.scrollTo(0, savedY > 200 ? savedY : 0);
   loadCom(c.id);
 };
 
@@ -808,54 +858,48 @@ async function loadCom(cid) {
       : c.userRole === "vip" ? `<span class="r-vip">VIP 💎</span>` : "";
     const del = user && (["owner", "coowner"].includes(user.role) || c.userEmail === user.email);
     const avHtml = c.userAvatar ? `<img class="av" src="${c.userAvatar}" alt="">` : `<span class="av">${(c.userName || "?")[0]}</span>`;
-    const likes = Array.isArray(c.likes) ? c.likes : [];
-    const liked = user && user.email && likes.includes(user.email);
+    const likes = c.likes || [];
+    const liked = !!(user && likes.includes(user.email));
     return `<div class="cbox">
       <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">${avHtml}<strong>${c.userName}</strong>${b}</div>
       <p>${c.text}</p>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
-        <button type="button" class="${liked ? 'btn-p' : ''}" onclick="reactC('${c.id}')">${liked ? '❤️' : '🤍'} إعجاب (${likes.length})</button>
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <button type="button" onclick="reactC('${c.id}', ${liked})">${liked ? "💙" : "🤍"} ${likes.length}</button>
+        ${canComment() ? `<button type="button" onclick="repC('${c.id}')">↩️ رد</button>` : ""}
         ${c.userEmail !== OWNER ? `<button type="button" onclick="repU('${c.id}','${c.userEmail}')">🚨 إبلاغ</button>` : ""}
         ${del ? `<button type="button" class="btn-d" onclick="delC('${c.id}')">حذف</button>` : ""}
       </div>
       ${(c.replies || []).map(r => `<div class="rep"><strong>${r.userName}:</strong> ${r.text}</div>`).join("")}
     </div>`;
   }).join("") || "لا توجد تعليقات";
+  const cc = document.getElementById("cCount");
+  if (cc) cc.innerText = cm.length ? "(" + cm.length + ")" : "";
 }
 
-window.reactC = async id => {
-  if (!user || !user.email) return alert("سجل دخولك للتفاعل مع التعليقات");
-  const ref = doc(db, "comments", id);
-  const snap = await getDoc(ref);
-  if (!snap.exists()) return;
-  const likes = Array.isArray(snap.data().likes) ? snap.data().likes : [];
-  const nextLikes = likes.includes(user.email)
-    ? likes.filter(e => e !== user.email)
-    : [...likes, user.email];
-  await updateDoc(ref, { likes: nextLikes });
-  loadCom(chaps.filter(x => x.type === tab && x.approved !== false)[cIdx].id);
+window.reactC = async (id, liked) => {
+  if (!user) return alert("سجل دخولك الأول");
+  try {
+    await updateDoc(doc(db, "comments", id), { likes: liked ? arrayRemove(user.email) : arrayUnion(user.email) });
+    loadCom(chaps.filter(x => x.type === tab && x.approved !== false)[cIdx].id);
+  } catch (err) { alert("تعذر تسجيل التفاعل"); }
 };
 
 window.postC = async () => {
-  alert("كتابة تعليقات جديدة مغلقة حالياً.");
+  if (!canComment()) return alert("غير مسموح بالتعليق");
+  const t = document.getElementById("cTxt").value.trim();
+  if (!t) return;
+  const c = chaps.filter(x => x.type === tab && x.approved !== false)[cIdx];
+  await addDoc(collection(db, "comments"), { chapId: c.id, userEmail: user.email, userName: user.name, userAvatar: user.avatar || "", userRole: user.role || "member", text: t, replies: [], createdAt: Date.now() });
+  document.getElementById("cTxt").value = "";
+  loadCom(c.id);
 };
 
-window.repC = async id => { return alert("الردود مغلقة حالياً.");
-  if (!user || !user.name) return alert("سجل دخولك أولاً للرد");
-  const t = prompt("اكتب ردك:");
-  if (!t || !t.trim()) return;
-  try {
-    const ref = doc(db, "comments", id);
-    const snap = await getDoc(ref);
-    const currentReplies = snap.exists() && Array.isArray(snap.data().replies) ? snap.data().replies : [];
-    const nextReplies = [...currentReplies, { userName: user.name, text: t.trim(), createdAt: Date.now() }];
-    await updateDoc(ref, { replies: nextReplies });
-    const activeChap = chaps.filter(x => x.type === tab && x.approved !== false)[cIdx];
-    if (activeChap) await loadCom(activeChap.id);
-  } catch (err) {
-    console.error("repC error:", err);
-    alert("تعذر حفظ الرد، تحقق من اتصال الإنترنت أو صلاحيات قاعدة البيانات");
-  }
+window.repC = async id => {
+  if (!canComment()) return alert("غير مسموح بالرد");
+  const t = prompt("الرد:");
+  if (!t) return;
+  await updateDoc(doc(db, "comments", id), { replies: arrayUnion({ userName: user.name, text: t }) });
+  loadCom(chaps.filter(x => x.type === tab && x.approved !== false)[cIdx].id);
 };
 
 window.repU = async (cid, em) => {
