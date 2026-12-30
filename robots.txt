@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/sitemap.xml
