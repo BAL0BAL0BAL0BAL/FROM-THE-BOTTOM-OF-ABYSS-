@@ -1,170 +1,178 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-31T10:03:30+02:00</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/share.jpg</image:loc>
+      <image:title>غلاف رواية من قاع الهاوية</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/cover.jpg</image:loc>
+      <image:title>غلاف رواية من قاع الهاوية</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-1.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:18+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-2.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:18+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-3.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:18+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-4.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:18+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-5.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:18+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-6.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:18+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-7.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:18+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-8.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:18+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-9.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:18+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-10.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:18+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-11.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:18+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-12.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:19+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-13.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:19+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-14.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:19+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-15.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:19+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-16.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:19+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-17.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:19+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-18.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:19+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-19.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:19+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-20.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:19+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-21.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:19+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-22.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:19+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-23.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:19+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-24.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:19+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-25.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:19+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-26.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:19+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bal0bal0bal0bal.github.io/FROM-THE-BOTTOM-OF-ABYSS-/chapter-27.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31T10:03:19+02:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
