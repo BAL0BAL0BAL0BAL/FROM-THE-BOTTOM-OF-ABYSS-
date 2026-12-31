@@ -340,6 +340,8 @@ button,.btn{background:var(--surface2);color:var(--text);border:1px solid var(--
 a.chap{text-decoration:none;color:var(--text)}
 a.chap:hover{background:#232739}
 a.chap:hover strong{color:#f0d97a!important}
+.chap.locked{border:1px dashed rgba(212,175,55,.55);background:rgba(212,175,55,.06)}
+.chap.locked:hover{background:rgba(212,175,55,.12)}
 .content{font-family:'Amiri',serif;font-size:1.35rem;line-height:2.1;white-space:pre-wrap;padding:15px 5px}
 .wc{font-size:.85rem;color:var(--accent);background:var(--surface2);padding:5px 10px;border-radius:6px;display:inline-block;margin-top:8px}
 input,textarea,select{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:10px;border-radius:8px;font-family:'Cairo',sans-serif;margin-bottom:10px}
@@ -1158,6 +1160,29 @@ window.out = () => {
   location.reload();
 };
 
+// Chapters 28+ stay visible in the list so the story never looks finished. Only their
+// order and title are fetched - a Firestore field mask means the text is never sent to
+// the browser at all, signed in or not.
+async function addLockedRows(list) {
+  try {
+    const url = "https://firestore.googleapis.com/v1/projects/min-qa-alhawiya/databases/(default)/documents/chapters"
+      + "?mask.fieldPaths=order&mask.fieldPaths=title&pageSize=300&key=" + encodeURIComponent(firebaseConfig.apiKey);
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) return;
+    const j = await r.json();
+    (j.documents || []).forEach(d => {
+      const f = d.fields || {};
+      const o = Number((f.order || {}).integerValue || 0);
+      if (!o || o <= LOCKED_AFTER_ORDER) return;
+      if (list.some(c => (c.type || "main") === "main" && Number(c.order) === o)) return;
+      list.push({ id: "locked-" + o, order: o, title: (f.title || {}).stringValue || "", type: "main", approved: true });
+    });
+    list.sort((a, b) => Number(a.order || 0) - Number(b.order || 0));
+  } catch (e) {
+    console.warn("locked chapter list unavailable", e);
+  }
+}
+
 async function loadChaps() {
   // Chapters 28+ are app-only: the web page never asks Firestore for them, so their text
   // never reaches a browser (signed in or not). Only the owner/co-owner studio loads all.
@@ -1181,10 +1206,14 @@ async function loadChaps() {
     fillSnap.docs.forEach(add);
     out.sort((a, b) => Number(a.order || 0) - Number(b.order || 0));
     chaps = out;
+    await addLockedRows(chaps);
   }
   const f = chaps.filter(c => c.type === tab && c.approved !== false);
   document.getElementById("clist").innerHTML = f.map(c => {
     const inner = `<div><strong style="color:var(--accent)">${c.type === 'main' ? 'فصل ' + c.order : 'فيلر'}:</strong> ${c.title}${isLocked(c) ? ' <span class="badge" style="margin:0;background:rgba(212,175,55,.15);color:var(--accent);white-space:nowrap">🔒 في التطبيق</span>' : ''}</div><span style="font-size:.8rem;color:var(--muted);white-space:nowrap">${isLocked(c) ? '🔒 مقفل' : wc(c.content) + ' كلمة'}</span>`;
+    if (isLocked(c)) {
+      return `<div class="chap locked" role="button" tabindex="0" onclick="openLocked('${c.id}')">${inner}</div>`;
+    }
     if (c.type === 'main' && Number(c.order) >= 1 && Number(c.order) <= 27) {
       // chapters 1-27 have a real static page each: a real link, not a JS click handler
       return `<a class="chap" href="chapter-${Number(c.order)}.html">${inner}</a>`;
@@ -1239,6 +1268,19 @@ window.resumeLast = () => {
   openC(last.id);
 };
 window.addEventListener("pagehide", saveScroll);
+
+window.openLocked = id => {
+  const c = chaps.find(x => x.id === id);
+  if (!c) return;
+  document.getElementById("rTitle").innerText = "🔒 " + (c.title || ("الفصل " + c.order));
+  const bodyEl = document.getElementById("rBody"), lockEl = document.getElementById("rLock"), wcEl = document.getElementById("rWc");
+  bodyEl.innerText = ""; bodyEl.classList.add("hide");
+  wcEl.classList.add("hide");
+  lockEl.innerHTML = lockHtml();
+  lockEl.classList.remove("hide");
+  view("reader");
+  window.scrollTo(0, 0);
+};
 
 window.openC = id => {
   saveScroll();
@@ -1475,7 +1517,8 @@ window.follow = async () => { if (!user) return alert("سجل دخولك"); cons
   };
 
   window.dlDocx = async () => {
-    const mc = chaps.filter(c => c.type === "main").sort((a, b) => a.order - b.order)
+    const mc = chaps.filter(c => c.type === "main" && !isLocked(c) && c.content)
+      .sort((a, b) => a.order - b.order)
       .map(c => ({ title: "الفصل " + c.order + ": " + c.title, content: c.content }));
     if (!mc.length) return alert("لا توجد فصول");
     const btn = document.querySelector('[onclick="dlDocx()"]');
@@ -1547,7 +1590,8 @@ function openPrintView(chapters, docTitle) {
   return w;
 }
 window.dlPdf = () => {
-  const mc = chaps.filter(c => c.type === "main").sort((a, b) => Number(a.order) - Number(b.order));
+  const mc = chaps.filter(c => c.type === "main" && !isLocked(c) && c.content)
+    .sort((a, b) => Number(a.order) - Number(b.order));
   if (!mc.length) return alert("لا توجد فصول");
   openPrintView(mc, "من قاع الهاوية");
 };
